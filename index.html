@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>東基醫療財團法人台東基督教醫院 2026 資安戰略與個資保護全指南</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 使用支援度最完整的繁體中文字型：思源黑體 (Noto Sans TC) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THE SETUP & GLOBAL STYLES */
+        * { box-sizing: border-box; }
+        p { margin: 0; margin-bottom: 20px; }
+        
+        body {
+            background-color: #E8F1F2; /* Soft cool gray background outside slides */
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 0;
+            align-items: center;
+            font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+        }
+
+        /* STRICT 4:3 ASPECT RATIO CONTAINER (1024x768) */
+        .slide-container {
+            align-items: center;
+            background-color: #FDFBF7; /* Warm off-white */
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            height: 768px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 45px 55px;
+            position: relative;
+            width: 1024px;
+        }
+
+        /* PLAYFUL BACKGROUND BLOBS */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -50px; left: -50px; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.15) 0%, rgba(253, 251, 247, 0) 70%);
+            z-index: 0;
+            border-radius: 50%;
+        }
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: -100px; right: -50px; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, rgba(253, 251, 247, 0) 70%);
+            z-index: 0;
+            border-radius: 50%;
+        }
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* 2. CONSISTENT TYPOGRAPHY - ENLARGED FOR READABILITY */
+        .slide-container h1, .slide-container h2, .slide-container h3 {
+            color: #2D3142;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        .slide-container p, .slide-container li, .slide-container .subtitle,
+        .slide-container th, .slide-container td, .slide-container .number-label {
+            color: #4F5D75;
+            font-weight: 700;
+        }
+
+        /* HUGE FONT SIZES */
+        .slide-container h1 { font-size: 64px; line-height: 1.3; color: #FF6B6B; }
+        .slide-container .slide-title {
+            font-size: 46px;
+            color: #4ECDC4; /* Teal Accent */
+            border-bottom: 4px dashed #4ECDC4;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: left;
+            width: 100%;
+        }
+        .slide-container h3 { font-size: 32px; margin-bottom: 15px; color: #FF6B6B; }
+        .slide-container p, .slide-container li, .slide-container td, .slide-container th {
+            font-size: 26px;
+            line-height: 1.7;
+        }
+        .slide-container .subtitle { font-size: 32px; color: #4F5D75; margin-top: 25px; }
+
+        .slide-container .content-area {
+            align-items: flex-start;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: flex-start;
+            width: 100%;
+        }
+
+        /* 3. LAYOUT DEFINITIONS */
+        .title-layout { text-align: center; }
+        
+        .section-title-layout {
+            align-items: center; display: flex; flex-direction: column;
+            height: 100%; justify-content: center; text-align: center; width: 100%;
+        }
+        .section-title-layout h2 { font-size: 65px; margin-bottom: 25px; color: #FF6B6B; }
+        .section-title-layout hr { background-color: #FFE66D; border: none; height: 8px; margin: 35px auto; width: 120px; border-radius: 4px; }
+
+        .two-column {
+            align-items: center; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; width: 100%;
+        }
+        .two-column.tiled { align-items: stretch; grid-template-columns: 1fr 1fr; }
+        .two-column.tiled > div {
+            background-color: #FFFFFF; border-radius: 24px; border: 3px solid #E8F1F2;
+            padding: 35px; text-align: left; box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+        .two-column.tiled h3 { border-bottom: 2px solid #FFE66D; padding-bottom: 15px; }
+
+        .two-column ul { list-style: none; margin: 0; padding: 0; }
+        .two-column li { margin-bottom: 20px; position: relative; padding-left: 45px; }
+        .two-column li::before {
+            content: '👉'; position: absolute; left: 0; top: 2px; font-size: 28px;
+        }
+
+        /* IMAGE FALLBACK SYSTEM */
+        .image-wrapper { position: relative; border-radius: 24px; height: 400px; width: 100%; overflow: hidden; box-shadow: 0 15px 30px rgba(78,205,196,0.2); border: 4px solid #FFFFFF; background-color: #E8F1F2; }
+        .image-wrapper img { position: relative; z-index: 2; height: 100%; width: 100%; object-fit: cover; }
+        .fallback-icon { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; z-index: 1; background-color: #E8F1F2; color: #4ECDC4; }
+        .fallback-icon i { font-size: 100px; margin-bottom: 15px; color: #FF6B6B; }
+        .fallback-icon span { font-size: 24px; font-weight: 900; color: #4F5D75; }
+        
+        /* Tiled Icons Layout */
+        .tiled-content { align-items: stretch; display: flex; gap: 30px; justify-content: center; width: 100%; }
+        .tile {
+            align-items: center; background-color: #FFFFFF; border-radius: 24px; border: 3px solid #E8F1F2;
+            display: flex; flex-direction: column; flex: 1; padding: 35px 25px; text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+        .tile .icon { color: #FFE66D; font-size: 65px; margin-bottom: 20px; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.1)); }
+        .tile h3 { font-size: 28px; }
+
+        /* Tiled Images Layout */
+        .image-tile { flex: 1; text-align: center; background-color: #FFFFFF; padding: 20px; border-radius: 24px; border: 3px solid #E8F1F2; box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+        .image-tile .image-wrapper { height: 220px; margin-bottom: 20px; border: none; box-shadow: none; border-radius: 16px; background-color: #f8fafc; }
+        .image-tile .image-wrapper img { object-fit: cover; }
+        .image-tile p { font-size: 24px; font-weight: 900; color: #FF6B6B; margin: 0; }
+        .image-tile .fallback-icon i { font-size: 70px; }
+
+        /* Highlight Numbers */
+        .highlight-numbers-layout > div:first-child { flex: 0 0 35%; text-align: center; padding-right: 20px; }
+        .highlight-numbers-layout > div:last-child { padding-left: 20px; }
+        .highlight-numbers-layout .number { color: #4ECDC4; font-size: 130px; font-weight: 900; line-height: 1; margin-bottom: 5px; text-shadow: 4px 4px 0px #E8F1F2; }
+        .highlight-numbers-layout .number-label { font-size: 32px; font-weight: 900; color: #2D3142; }
+
+        /* TIMELINE */
+        .timeline-layout {
+            align-items: stretch; display: flex; height: 100%; justify-content: space-between; position: relative; width: 100%; padding-top: 60px;
+        }
+        .timeline-layout .timeline-line {
+            background-color: #E8F1F2; height: 10px; left: 0; position: absolute; top: 50%; transform: translateY(-5px); width: 100%; z-index: 0; border-radius: 5px;
+        }
+        .timeline-item { position: relative; text-align: center; width: 23%; }
+        .timeline-item::after {
+            background-color: #FFE66D; border-radius: 50%; border: 6px solid #FF6B6B; content: ''; height: 34px; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 34px; z-index: 1;
+        }
+        .timeline-item .content-wrapper { left: 0; position: absolute; width: 100%; background: #FFFFFF; padding: 20px 10px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #E8F1F2; }
+        .timeline-item:nth-child(odd) .content-wrapper { bottom: 50%; margin-bottom: 40px; }
+        .timeline-item:nth-child(even) .content-wrapper { margin-top: 40px; top: 50%; }
+        .timeline-item h3 { color: #4ECDC4; font-size: 28px; margin-bottom: 10px; }
+        .timeline-item p { font-size: 22px; margin: 0; }
+
+        /* CHART */
+        .doughnut-chart-container { align-items: center; display: flex; gap: 60px; justify-content: center; width: 100%; height: 100%; }
+        .doughnut-chart {
+            border-radius: 50%; height: 420px; width: 420px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); border: 10px solid #FFFFFF;
+            background: conic-gradient(#4ECDC4 0% 40%, #FFE66D 40% 48%, #FF6B6B 48% 63%, #6B5B95 63% 100%);
+        }
+        .legend { display: flex; flex-direction: column; gap: 25px; list-style: none; margin: 0; padding: 0; }
+        .legend li { align-items: center; color: #2D3142; display: flex; font-size: 28px; font-weight: 900; background: #FFFFFF; padding: 10px 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .legend .color-box { border-radius: 50%; height: 24px; margin-right: 15px; width: 24px; }
+
+        /* TABLE */
+        .table-layout { width: 100%; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 3px solid #E8F1F2; }
+        .table-layout table { border-collapse: collapse; width: 100%; background: #FFFFFF; }
+        .table-layout th, .table-layout td { padding: 22px 30px; text-align: left; }
+        .table-layout th { background-color: #4ECDC4; color: #FFFFFF; font-size: 28px; font-weight: 900; border-right: 2px solid rgba(255,255,255,0.2); }
+        .table-layout td { border-bottom: 2px solid #E8F1F2; }
+        .table-layout tr:last-child td { border-bottom: none; }
+
+        /* BLEED IMAGE */
+        .slide-container.bleed-image-layout { align-items: start; display: grid; gap: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+        .slide-container.bleed-image-layout > .content-container { padding: 50px 0 50px 50px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+        .slide-container.bleed-image-layout > .image-container { height: 100%; overflow: hidden; width: 100%; position: relative; }
+        .slide-container.bleed-image-layout img.bleed-image-side { border-radius: 0 30px 30px 0; display: block; height: 768px; object-fit: cover; width: 100%; position: relative; z-index: 2; }
+
+        /* Q&A */
+        .qa-layout { margin: 0 auto; text-align: center; width: 100%; align-self: center; background: #FFFFFF; padding: 60px; border-radius: 40px; box-shadow: 0 20px 40px rgba(78,205,196,0.15); border: 4px solid #E8F1F2; }
+        .qa-layout h2 { font-size: 75px; margin-bottom: 20px; color: #FF6B6B; }
+        .qa-layout p { font-size: 34px; color: #4F5D75; }
+        .qa-layout .contact-info { color: #4ECDC4; font-size: 30px; margin-top: 40px; font-weight: 900; background: #E8F1F2; display: inline-block; padding: 15px 30px; border-radius: 20px; }
+
+        .slide-number { position: absolute; bottom: 25px; right: 35px; font-size: 22px; color: #A6B1E1; font-weight: 900; background: #FFFFFF; padding: 5px 20px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 10; }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <h1 style="font-size: 72px;">東基醫療財團法人台東基督教醫院 資安戰略全指南 <i class="fa-solid fa-hospital" style="color: #4ECDC4;"></i></h1>
+        <p class="subtitle" style="font-size: 36px; color: #4F5D75; font-weight: 900; margin-top: 30px;">
+            2026 轉版、CIA 原則與個資檢核表 實務解析
+        </p>
+    </div>
+    <div class="slide-number">01 / 20</div>
+</div>
+
+<!-- Slide 2: Section_Title -->
+<div class="slide-container" id="slide2">
+    <div class="section-title-layout">
+        <div style="font-size: 100px; margin-bottom: 20px;">🛡️</div>
+        <h2>第一部分：資安核心觀念</h2>
+        <hr>
+        <p style="font-size: 32px;">不再只是 IT 的事，打造醫院全體醫療人員的友善防線！</p>
+    </div>
+    <div class="slide-number">02 / 20</div>
+</div>
+
+<!-- Slide 3: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">資安鐵三角：CIA 原則</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon">🤫</div>
+                <h3 style="color:#FF6B6B;">機密性 (C)</h3>
+                <p>確保只有「經過明確授權」的人，才能看見特定的醫療資訊。</p>
+            </div>
+            <div class="tile">
+                <div class="icon">✨</div>
+                <h3 style="color:#4ECDC4;">完整性 (I)</h3>
+                <p>確保病歷與數據正確無誤，絕對不被未經授權地偷偷竄改。</p>
+            </div>
+            <div class="tile">
+                <div class="icon">⏰</div>
+                <h3 style="color:#6B5B95;">可用性 (A)</h3>
+                <p>確保醫護人員在「需要救人時」，系統絕對能順利運作。</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">03 / 20</div>
+</div>
+
+<!-- Slide 4: Image_Right_Text_Left -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">機密性與完整性 🏥</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li><strong style="color:#FF6B6B;">保護機密：</strong>VIP 的電子病歷 (EMR) 設有嚴格控管，僅專屬主治醫師可調閱。</li>
+                    <li><strong style="color:#FF6B6B;">機密危機：</strong>護理站電腦忘了登出，路人看見了別人的檢驗報告。</li>
+                    <li><strong style="color:#4ECDC4;">維持完整：</strong>處方箋傳送至藥局時，利用技術確保藥名與劑量絕不掉字。</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="醫療人員使用平板" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>醫療情境示意圖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">04 / 20</div>
+</div>
+
+<!-- Slide 5: Image_Right_Text_Left -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">可用性與最大威脅 ⚡</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li><strong style="color:#6B5B95;">可用性防護：</strong>醫院系統設有備援與 UPS，停電時急診能在 5 分鐘內恢復運作。</li>
+                    <li><strong style="color:#6B5B95;">可用性癱瘓：</strong>遭勒索軟體攻擊，伺服器死機，門診全面被迫停擺。</li>
+                    <li><strong style="color:#FF6B6B;">兩大威脅：</strong>內部員工貪圖方便的「便宜行事」，以及外部駭客的「釣魚詐騙」。</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="安全伺服器機房" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon">
+                        <i class="fa-solid fa-server"></i>
+                        <span>伺服器機房示意圖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">05 / 20</div>
+</div>
+
+<!-- Slide 6: Highlighted_Numbers -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">防範惡意釣魚信件 🎣</h2>
+    <div class="content-area" style="gap: 50px;">
+        <div class="two-column highlight-numbers-layout" style="align-items: center;">
+            <div>
+                <div class="number">1</div>
+                <div class="number-label" style="color:#FF6B6B;">停看聽</div>
+            </div>
+            <div>
+                <p>不要急著點！請先將<strong>滑鼠游標停在連結上 <i class="fa-solid fa-arrow-pointer" style="color:#FF6B6B;"></i></strong>，檢查左下角的真實網址，是否真的是官方網站？</p>
+                <!-- 視覺化 URL 檢查範例 -->
+                <div style="background: #FFFFFF; border: 3px dashed #FF6B6B; padding: 15px 20px; border-radius: 15px; margin-top: 15px; display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 10px rgba(255,107,107,0.1);">
+                    <i class="fa-solid fa-link" style="color: #FF6B6B; font-size: 24px;"></i>
+                    <span style="font-family: monospace; font-size: 22px; color: #FF6B6B; font-weight: 900;">http://hospita<span style="text-decoration: underline;">1</span>.update-tw.com</span>
+                    <i class="fa-solid fa-circle-xmark" style="color: #FF6B6B; font-size: 28px; margin-left: auto;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="two-column highlight-numbers-layout" style="align-items: center;">
+            <div>
+                <div class="number">2</div>
+                <div class="number-label" style="color:#4ECDC4;">高警覺</div>
+            </div>
+            <div>
+                <p>收到要求提供「密碼、個資」或假借院長名義「緊急匯款」的信件，一律當作詐騙，立刻打給資訊室查證！</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">06 / 20</div>
+</div>
+
+<!-- Slide 7: Image_Right_Text_Left -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">當心軟體下載陷阱 🪤</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li><strong>【夾帶安裝】</strong>：下載官方軟體一直按下一步，被強迫安裝不明工具列，電腦變超慢。</li>
+                    <li><strong>【惡意工具網】</strong>：使用「YouTube轉MP3」等侵權網站，假按鈕超多，點下去直接下載木馬病毒。</li>
+                    <li><strong>【不亂裝】</strong>：公務電腦嚴禁安裝非許可之免費軟體！</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="網路陷阱" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon">
+                        <i class="fa-solid fa-bug"></i>
+                        <span>網路陷阱示意圖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">07 / 20</div>
+</div>
+
+<!-- Slide 8: Tiled_Images -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">勒索軟體緊急處置 3 步驟 🚨</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="image-tile">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1614064641913-a53bba800f4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="資料被鎖定" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon"><i class="fa-solid fa-lock"></i></div>
+                </div>
+                <p>1. 拍照截圖保留證據</p>
+            </div>
+            <div class="image-tile">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="拔除網路線" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon"><i class="fa-solid fa-network-wired"></i></div>
+                </div>
+                <p style="color:#4ECDC4;">2. 立即拔除網路線斷網</p>
+            </div>
+            <div class="image-tile">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="打電話求救" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon"><i class="fa-solid fa-headset"></i></div>
+                </div>
+                <p style="color:#6B5B95;">3. 打電話通報資訊室</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">08 / 20</div>
+</div>
+
+<!-- Slide 9: Section_Title -->
+<div class="slide-container" id="slide9">
+    <div class="section-title-layout">
+        <div style="font-size: 100px; margin-bottom: 20px;">🏅</div>
+        <h2>第二部分：ISO 27001<br>2022 轉版大升級</h2>
+        <hr>
+        <p style="font-size: 32px;">法規升級，我們的防禦力也要跟著點滿！</p>
+    </div>
+    <div class="slide-number">09 / 20</div>
+</div>
+
+<!-- Slide 10: Timeline -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">轉版與驗證時程 (Roadmap) 🚀</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>Q3 2025</h3>
+                    <p>全院差異分析<br>與計畫啟動</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>Q4 2025</h3>
+                    <p>防護技術與<br>控制項部署</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3 style="color:#FF6B6B;">Q1 2026</h3>
+                    <p>全員資安內審<br>與流程改善</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3 style="color:#6B5B95;">Q2 2026</h3>
+                    <p>驗證機構正式<br>外部稽核換證</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">10 / 20</div>
+</div>
+
+<!-- Slide 11: Doughnut_Chart_For_Proportions -->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">新版附錄 A：四大主題架構 🧩</h2>
+    <div class="content-area">
+        <div class="chart-container">
+            <div class="doughnut-chart-container">
+                <div class="doughnut-chart"></div>
+                <ul class="legend">
+                    <li><div class="color-box" style="background-color: #4ECDC4;"></div>組織控制 (37項)</li>
+                    <li><div class="color-box" style="background-color: #FFE66D;"></div>人員控制 (8項)</li>
+                    <li><div class="color-box" style="background-color: #FF6B6B;"></div>實體控制 (14項)</li>
+                    <li><div class="color-box" style="background-color: #6B5B95;"></div>技術控制 (34項)</li>
+                </ul>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; font-size: 28px;">控制項總數由 114 精簡為 93 項，<br><span style="color:#FF6B6B;">不再死板，更強調實際技術防禦！</span></p>
+    </div>
+    <div class="slide-number">11 / 20</div>
+</div>
+
+<!-- Slide 12: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide12">
+    <h2 class="slide-title">新增控制項：主動防護 ⚔️</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon">📡</div>
+                <h3 style="color:#FF6B6B;">威脅情報 (5.7)</h3>
+                <p>訂閱衛福部醫療資安情資，預先調整防火牆，化被動挨打為主動防禦。</p>
+            </div>
+            <div class="tile">
+                <div class="icon">☁️</div>
+                <h3 style="color:#4ECDC4;">雲端資安 (5.23)</h3>
+                <p>公務雲端信箱或協作平台，強制全面啟用「雙重身分認證 (2FA)」。</p>
+            </div>
+            <div class="tile">
+                <div class="icon">🛑</div>
+                <h3 style="color:#6B5B95;">防外洩 (8.12)</h3>
+                <p>佈署監控系統，防止員工將大量病患個資複製至私人隨身碟中。</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">12 / 20</div>
+</div>
+
+<!-- Slide 13: Image_Right_Text_Left -->
+<div class="slide-container" id="slide13">
+    <h2 class="slide-title">新增控制項：資料保護 🛡️</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li><strong>【資料遮罩】</strong>：匯出病歷做研究時，系統自動將姓名變成「陳Ｏ明」，身分證遮蔽，保護隱私。</li>
+                    <li><strong>【資訊刪除】</strong>：報廢醫療儀器前，硬碟必須徹底格式化或實體破壞，絕不留痕跡。</li>
+                    <li><strong>【安全程式】</strong>：委外開發掛號 APP，廠商必須通過嚴格的弱點掃描測試。</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="資料安全防護盾" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>資料保護示意圖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">13 / 20</div>
+</div>
+
+<!-- Slide 14: Section_Title -->
+<div class="slide-container" id="slide14">
+    <div class="section-title-layout">
+        <div style="font-size: 100px; margin-bottom: 20px;">📋</div>
+        <h2>第三部分：個資檢核表<br>實務解析</h2>
+        <hr>
+        <p style="font-size: 32px;">日常作業不馬虎，從你我做起保護病患隱私。</p>
+    </div>
+    <div class="slide-number">14 / 20</div>
+</div>
+
+<!-- Slide 15: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide15">
+    <h2 class="slide-title">個資盤點與緊急應變 🚨</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3 style="color:#FF6B6B;">個資最小化 (1.11)</h3>
+                <p>各單位必須定期盤點持有的個資。最重要的原則是：<strong>「只收集業務最需要的資料」</strong>。不貪多，就不怕多漏！主動降低外洩風險。</p>
+            </div>
+            <div>
+                <h3 style="color:#4ECDC4;">緊急應變機制 (1.12)</h3>
+                <p>如果不幸發生個資被竊取或洩漏，必須要有<strong>明確的通報流程</strong>，立即啟動應變，並在事後開會檢討，防止再次發生。</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">15 / 20</div>
+</div>
+
+<!-- Slide 16: Image_Right_Text_Left -->
+<div class="slide-container" id="slide16">
+    <h2 class="slide-title">設備與連線安全管理 💻</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li><strong>【備份還原】</strong>：存有核心個資的系統不僅要備份，還要定期做「還原測試」，確保真的救得回來。</li>
+                    <li><strong>【遠距存取】</strong>：用手機或平板在院外連線存取個資，必須使用安全連線 (如 VPN) 加上多重驗證。</li>
+                    <li><strong>【網路芳鄰】</strong>：嚴禁把含有個資的檔案，丟在大家都能看見的無密碼共享資料夾！</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1496317556649-f930d733eea3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="安全的筆記型電腦連線" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-icon">
+                        <i class="fa-solid fa-laptop-file"></i>
+                        <span>安全連線示意圖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">16 / 20</div>
+</div>
+
+<!-- Slide 17: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide17">
+    <h2 class="slide-title">人員密碼與委外規範 📝</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon">🔑</div>
+                <h3 style="color:#FF6B6B;">密碼 180 天 (3.4)</h3>
+                <p>強制規範密碼需 6-10 碼英數混雜，並且「每 180 天」系統會強制要求您更換新密碼。</p>
+            </div>
+            <div class="tile">
+                <div class="icon">🚫</div>
+                <h3 style="color:#4ECDC4;">禁止公開 (3.3)</h3>
+                <p>嚴格禁止在臉書、Line 群組或公開論壇，討論或發布任何病患的個人隱私資料。</p>
+            </div>
+            <div class="tile">
+                <div class="icon">🤝</div>
+                <h3 style="color:#6B5B95;">委外保密 (4.1)</h3>
+                <p>與系統廠商簽約時，合約裡一定要加上「保密協議 (NDA)」與違反時的重罰條款。</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">17 / 20</div>
+</div>
+
+<!-- Slide 18: Bleed_Image_Right -->
+<div class="slide-container bleed-image-layout" id="slide18">
+    <div class="content-container">
+        <h2 class="slide-title" style="border:none; margin-bottom:10px;">實體環境安全 🏢</h2>
+        <div class="content-area">
+            <div class="bleed-text-side">
+                <h3 style="color:#FF6B6B; font-size: 38px;">桌面淨空 (Clear Desk)</h3>
+                <p>下班或離開座位，桌上不可留有病患報表，機密文件請鎖進抽屜。<strong>嚴禁把密碼寫在便利貼貼螢幕上！</strong></p>
+                
+                <h3 style="color:#4ECDC4; font-size: 38px; margin-top: 20px;">螢幕淨空 (Clear Screen)</h3>
+                <p style="font-weight: 900; color: #2D3142;">閒置超過 10 分鐘自動上鎖，需密碼喚醒。</p>
+                <p>離開座位請隨手按 <kbd style="background:#E8F1F2; padding:5px 10px; border-radius:8px;">Win + L</kbd> 鎖定螢幕，防偷看。</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="乾淨的辦公桌" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="fallback-icon" style="border-radius: 0 30px 30px 0; z-index: 1;">
+            <i class="fa-solid fa-desktop"></i>
+            <span>辦公桌淨空示意</span>
+        </div>
+    </div>
+    <div class="slide-number" style="background: rgba(255,255,255,0.8);">18 / 20</div>
+</div>
+
+<!-- Slide 19: Table -->
+<div class="slide-container" id="slide19">
+    <h2 class="slide-title">非資訊部門：查核重點 🎯</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">被查單位</th>
+                        <th>稽核師必看的查核證據 (Evidence)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 900; color:#FF6B6B;">人事室 (HR)</td>
+                        <td>員工離職當天是否依規定列冊移交，並通知 IT 關閉帳號？(留存全院教育訓練簽到表)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; color:#4ECDC4;">採購 / 總務</td>
+                        <td>外部廠商來修電腦有沒有人陪同？廢棄報表水銷或碎紙，有沒有留存派車單與銷毀證明？</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; color:#6B5B95;">病歷室 / 臨床</td>
+                        <td>紙本檔案櫃有沒有上鎖？實體病歷庫房有沒有刷卡管制？傳送紙本個資有沒有密封？</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="slide-number">19 / 20</div>
+</div>
+
+<!-- Slide 20: Q&A -->
+<div class="slide-container" id="slide20">
+    <div class="qa-layout">
+        <h2>謝謝聆聽！💖</h2>
+        <p>資安防禦，需要全院每一位同仁的配合。</p>
+        <div class="contact-info">
+            <i class="fa-solid fa-circle-info"></i> 有任何疑似異常，請立即撥打 東基醫療財團法人台東基督教醫院 資訊室分機 1340！
+        </div>
+    </div>
+    <div class="slide-number">20 / 20</div>
+</div>
+
+</body>
+</html>
